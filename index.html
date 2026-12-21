@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>5 Money Traps | Trillion Dollar Brain</title>
+  <meta name="description" content="5 everyday habits costing you $300+/mo and the 60-second fix for each." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fffdf5;
+      --dot: #efe5c8;
+      --yellow: #fcd34d;
+      --soft-yellow: #fff7d6;
+      --pink: #f472b6;
+      --black: #111111;
+      --white: #ffffff;
+      --muted: #2d2d2d;
+      --radius: 18px;
+      --border: 3px solid var(--black);
+      --shadow: 0 6px 0 var(--black);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 48px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      color: var(--black);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header Card */
+    .hero {
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .title-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 3px 3px 0 var(--black);
+      padding: 8px 14px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 12px;
+    }
+
+    .title-banner .big-num {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 0.9;
+    }
+
+    .title-banner .big-words {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .mascot {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      margin-right: -4px;
+    }
+
+    .mascot .un, .mascot .sh { display: none; }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    /* Trap Cards */
+    .card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .card.checked {
+      background: #fffbeb;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .num-badge {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow);
+      border: 2.5px solid var(--black);
+      border-radius: 7px;
+      box-shadow: 2px 2px 0 var(--black);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .impact-pill {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
+      border: 2.2px solid var(--black);
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--black);
+      transform: rotate(1deg);
+    }
+
+    .pill-pink { background: var(--pink); }
+    .pill-yellow { background: var(--yellow); }
+
+    .check-btn {
+      appearance: none;
+      background: var(--white);
+      border: 2.2px solid var(--black);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--black);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card.checked .check-btn {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .fix-box {
+      background: var(--soft-yellow);
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .fix-tag {
+      display: inline-block;
+      background: var(--yellow);
+      border: 1.8px solid var(--black);
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      margin-bottom: 5px;
+    }
+
+    .fix-text {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.38;
+    }
+
+    /* Live Trap Counter */
+    .score-bar {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-bar strong {
+      color: var(--yellow);
+    }
+
+    /* Section 2: Next Step */
+    .next-badge {
+      display: inline-block;
+      background: var(--pink);
+      border: 2.2px solid var(--black);
+      box-shadow: 2px 2px 0 var(--black);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transform: rotate(2deg);
+      margin-bottom: 8px;
+    }
+
+    .offer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .offer-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .price-tag {
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .plus-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .bundle-box {
+      border: 2.2px solid var(--black);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 0 0 16px;
+      background: var(--bg);
+    }
+
+    .bundle-box-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .bundle-box-sub {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .bundle-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 0;
+      border-bottom: 1px solid #ece6d4;
+    }
+
+    .bundle-row:last-child { border-bottom: none; }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: var(--border);
+      box-shadow: 0 4px 0 var(--black);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .cta-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--black);
+    }
+
+    .cta-yellow {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .cta-black {
+      background: var(--black);
+      color: var(--yellow);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    footer a {
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 900;
+    }
+
+    .handle {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="brand-pill">TRILLION DOLLAR BRAIN</div>
+          <div class="title-banner">
+            <span class="big-num">5</span>
+            <span class="big-words">MONEY<br>TRAPS</span>
+          </div>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 190 190">
+            <defs>
+              <radialGradient id="head" cx=".24" cy=".19" r=".8">
+                <stop stop-color="#3c3c45"/><stop offset=".63" stop-color="#101017"/><stop offset="1" stop-color="#08080d"/>
+              </radialGradient>
+            </defs>
+            <g fill="#2f6bff" stroke="#111" stroke-width="4">
+              <path d="M19 193L22 161Q26 129 72 129H118Q164 129 168 161L171 193Z"/>
+              <path d="M23 155Q48 134 50 164L50 194M167 155Q142 134 140 164L140 194"/>
+              <rect x="67" y="116" width="56" height="26" rx="3" fill="#2152c9"/>
+              <circle cx="95" cy="72" r="59" fill="url(#head)"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke-width="3">
+              <path d="M45 86A53 53 0 0 1 130 32" stroke="#e2ad42"/>
+              <path d="M144 63Q146 127 84 124" stroke="#39383b"/>
+              <path d="M26 48l-11-6M34 33L23 22M161 48l13-6M155 32l11-11" stroke="#111" stroke-width="4"/>
+              <path d="M71 68Q77 62 83 68M106 68Q112 62 118 68" stroke="#fff"/>
+            </g>
+            <g fill="#fff">
+              <ellipse cx="65" cy="40" rx="9" ry="2.7" transform="rotate(-38 65 40)" opacity=".84"/>
+              <circle cx="57" cy="53" r="1.7"/>
+              <g class="ha"><path d="M70 83Q77 64 84 83Q77 79 70 83M105 83Q112 64 119 83Q112 79 105 83M83 96H107Q95 115 83 96"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="hero-sub">5 everyday habits costing you $300+/mo<br>(and the 60-second fix for each).</p>
+    </header>
+
+    <!-- Trap 1 -->
+    <article class="card" data-trap="1">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">1</span>
+          <span class="impact-pill pill-pink">$120/YR EACH</span>
+        </div>
+        <button class="check-btn" type="button">○ I do this</button>
+      </div>
+      <h2>The $9.99 Auto-Renewal</h2>
+      <p>Small monthly apps slip past your radar because you never feel them leave your account.</p>
+      <div class="fix-box">
+        <span class="fix-tag">60-Second Fix</span>
+        <span class="fix-text">Open Settings &gt; Subscriptions on your phone and cancel 1 app you have not used in 14 days.</span>
+      </div>
+    </article>
+
+    <!-- Trap 2 -->
+    <article class="card" data-trap="2">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">2</span>
+          <span class="impact-pill pill-yellow">$720/YR LEAK</span>
+        </div>
+        <button class="check-btn" type="button">○ I do this</button>
+      </div>
+      <h2>The Delivery App Markup</h2>
+      <p>A $15 lunch turns into $30 after delivery fees, service fees, and tip. Four orders a month is $720 a year.</p>
+      <div class="fix-box">
+        <span class="fix-tag">60-Second Fix</span>
+        <span class="fix-text">Check the pickup total before ordering. Swapping 2 deliveries a month saves $360/yr.</span>
+      </div>
+    </article>
+
+    <!-- Trap 3 -->
+    <article class="card" data-trap="3">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">3</span>
+          <span class="impact-pill pill-pink">IMPULSE TRAP</span>
+        </div>
+        <button class="check-btn" type="button">○ I do this</button>
+      </div>
+      <h2>The "50% Off" Anchor</h2>
+      <p>A $300 jacket marked down to $150 feels like a steal. If you had no plan to buy it, you spent $150, not saved it.</p>
+      <div class="fix-box">
+        <span class="fix-tag">60-Second Fix</span>
+        <span class="fix-text">Screenshot it and wait 72 hours. Most of the time, the urge disappears by Day 3.</span>
+      </div>
+    </article>
+
+    <!-- Trap 4 -->
+    <article class="card" data-trap="4">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">4</span>
+          <span class="impact-pill pill-yellow">+$24 EXTRA</span>
+        </div>
+        <button class="check-btn" type="button">○ I do this</button>
+      </div>
+      <h2>The "Free Shipping" Cart</h2>
+      <p>Your cart is $30 plus $6 shipping. Adding a $30 shirt to unlock free shipping turns a $36 order into $60.</p>
+      <div class="fix-box">
+        <span class="fix-tag">60-Second Fix</span>
+        <span class="fix-text">Compare the final checkout total both ways. Paying $6 shipping beats spending $24 more.</span>
+      </div>
+    </article>
+
+    <!-- Trap 5 -->
+    <article class="card" data-trap="5">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">5</span>
+          <span class="impact-pill pill-pink">+18% SPEND</span>
+        </div>
+        <button class="check-btn" type="button">○ I do this</button>
+      </div>
+      <h2>The Tap-to-Pay Effect</h2>
+      <p>Handing over cash triggers a small pain signal in your brain. Tapping a card mutes it, raising spending up to 18%.</p>
+      <div class="fix-box">
+        <span class="fix-tag">60-Second Fix</span>
+        <span class="fix-text">Scroll your last 7 days of card charges every Sunday night. Seeing the list stops autopilot.</span>
+      </div>
+    </article>
+
+    <!-- Live Interactive Counter -->
+    <div class="score-bar" id="scoreBar">
+      Tap <strong>"I do this"</strong> on any trap above to check your score.
+    </div>
+
+    <!-- Next Step Banner -->
+    <section class="hero" id="next-step">
+      <div style="text-align:center;">
+        <span class="next-badge">NEXT STEP</span>
+        <h2 style="margin:0 0 6px; font-size:22px; font-weight:900;">Which habit costs you the most?</h2>
+        <p class="hero-sub">Plug in your last 30 days of spending and see your exact numbers.</p>
+      </div>
+    </section>
+
+    <!-- Offer 1: Money Leak Finder ($9) -->
+    <section class="card">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">1</span>
+          <span class="impact-pill pill-yellow">QUICK UPGRADE</span>
+        </div>
+      </div>
+      <div class="offer-head">
+        <h2>Money Leak Finder</h2>
+        <span class="price-tag">$9</span>
+      </div>
+      <p>Enter your recent purchases, tag what triggered each one, and see your top 3 money leaks ranked by monthly cost.</p>
+      <ul class="check-list">
+        <li><span class="plus-dot">+</span><span>Interactive spending workbook and worked example (runs offline in your browser)</span></li>
+        <li><span class="plus-dot">+</span><span>Trigger tags and a 72-hour pause log so you can test one real habit change</span></li>
+        <li><span class="plus-dot">+</span><span>$9 one-time payment. Auto-saves privately, no subscriptions, no bank logins.</span></li>
+      </ul>
+      <a class="cta-btn cta-yellow" href="https://trilliondollarbrain.blink.store/money-leak-finder" target="_blank" rel="noopener">
+        GET MONEY LEAK FINDER ($9) &rarr;
+      </a>
+    </section>
+
+    <!-- Offer 2: Complete Financial Toolkit ($49) -->
+    <section class="card">
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="num-badge">2</span>
+          <span class="impact-pill pill-pink">BEST VALUE / SAVE $61</span>
+        </div>
+      </div>
+      <div class="offer-head">
+        <h2>Complete Financial Toolkit</h2>
+        <span class="price-tag">$49</span>
+      </div>
+      <p>Get all 5 interactive financial calculators + the 11-page Money Psychology course + 6 quick-start guides in one private offline dashboard.</p>
+      <div class="bundle-box">
+        <div class="bundle-box-title">EVERYTHING INCLUDED</div>
+        <div class="bundle-box-sub">$110 value for $49 one-time</div>
+        <div class="bundle-row"><span>Money Leak Finder</span><span>$9</span></div>
+        <div class="bundle-row"><span>First $100K Tracker</span><span>$19</span></div>
+        <div class="bundle-row"><span>Paycheck Reset Planner</span><span>$15</span></div>
+        <div class="bundle-row"><span>Rent or Buy Calculator</span><span>$29</span></div>
+        <div class="bundle-row"><span>Credit Card Payoff Planner</span><span>$19</span></div>
+        <div class="bundle-row"><span>Money Psychology Course</span><span>$19</span></div>
+      </div>
+      <a class="cta-btn cta-black" href="https://trilliondollarbrain.blink.store/financial-bundle" target="_blank" rel="noopener">
+        GET THE TOOLKIT FOR $49 &rarr;
+      </a>
+    </section>
+
+    <footer>
+      <div>Browse all individual tools ($9 to $29)</div>
+      <div style="margin-top:4px;">
+        <a href="https://trilliondollarbrain.blink.store" target="_blank" rel="noopener">trilliondollarbrain.blink.store</a>
+      </div>
+      <div class="handle">@trilliondollarbrain</div>
+    </footer>
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll('.card[data-trap]');
+    const scoreBar = document.getElementById('scoreBar');
+
+    function updateScore() {
+      const count = document.querySelectorAll('.card.checked').length;
+      if (count === 0) {
+        scoreBar.innerHTML = 'Tap <strong>"I do this"</strong> on any trap above to check your score.';
+      } else if (count === 1) {
+        scoreBar.innerHTML = 'You checked <strong>1 of 5 traps</strong>. Fixing even one can save $120 to $360+ a year.';
+      } else {
+        scoreBar.innerHTML = `You checked <strong>${count} of 5 traps</strong>. Scroll down to plug in your exact numbers.`;
+      }
+    }
+
+    cards.forEach(card => {
+      const btn = card.querySelector('.check-btn');
+      btn.addEventListener('click', () => {
+        const isChecked = card.classList.toggle('checked');
+        btn.textContent = isChecked ? '✓ Guilty' : '○ I do this';
+        updateScore();
+      });
+    });
+  </script>
+</body>
+</html>
